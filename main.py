@@ -54,6 +54,8 @@ assert not any(ord(c) < 0x20 or ord(c) == 0x7F for c in TIP), (
 # other sentence-ending punctuation inside the tip.
 assert TIP.count(".") == 1 and TIP.endswith("."), "must be exactly one sentence"
 assert "?" not in TIP and "!" not in TIP, "must be exactly one sentence"
+# No accidental double spaces: the tip must read cleanly on one line.
+assert "  " not in TIP, "must not contain double spaces"
 # Loading screen voice: second person.
 assert "Your" in TIP.split() or "you" in TIP.split(), "must be second person"
 
